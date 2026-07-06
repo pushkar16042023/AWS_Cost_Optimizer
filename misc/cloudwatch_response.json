@@ -1,0 +1,15 @@
+{
+    "Label": "CPUUtilization",
+    "Datapoints": [],
+    "ResponseMetadata": {
+        "RequestId": "7350be62-5527-4110-8303-f92b5c4288b9",
+        "HTTPStatusCode": 200,
+        "HTTPHeaders": {
+            "x-amzn-requestid": "7350be62-5527-4110-8303-f92b5c4288b9",
+            "content-type": "application/x-amz-json-1.0",
+            "content-length": "42",
+            "date": "Sun, 24 May 2026 20:32:07 GMT"
+        },
+        "RetryAttempts": 0
+    }
+}

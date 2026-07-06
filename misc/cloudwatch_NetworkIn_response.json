@@ -1,0 +1,51 @@
+{
+    "Label": "NetworkIn",
+    "Datapoints": [
+        {
+            "Timestamp": "2026-05-23 12:52:00+05:30",
+            "Average": 38280.24528301887,
+            "Unit": "Bytes"
+        },
+        {
+            "Timestamp": "2026-05-23 14:52:00+05:30",
+            "Average": 297.0,
+            "Unit": "Bytes"
+        },
+        {
+            "Timestamp": "2026-05-23 16:52:00+05:30",
+            "Average": 358.53333333333336,
+            "Unit": "Bytes"
+        },
+        {
+            "Timestamp": "2026-05-23 18:52:00+05:30",
+            "Average": 2038.7368421052631,
+            "Unit": "Bytes"
+        },
+        {
+            "Timestamp": "2026-05-23 13:52:00+05:30",
+            "Average": 467.31666666666666,
+            "Unit": "Bytes"
+        },
+        {
+            "Timestamp": "2026-05-23 15:52:00+05:30",
+            "Average": 322.76666666666665,
+            "Unit": "Bytes"
+        },
+        {
+            "Timestamp": "2026-05-23 17:52:00+05:30",
+            "Average": 655.05,
+            "Unit": "Bytes"
+        }
+    ],
+    "ResponseMetadata": {
+        "RequestId": "c66cad7d-ee18-4392-b713-b0b2deb5577a",
+        "HTTPStatusCode": 200,
+        "HTTPHeaders": {
+            "x-amzn-requestid": "c66cad7d-ee18-4392-b713-b0b2deb5577a",
+            "content-type": "application/x-amz-json-1.0",
+            "content-length": "507",
+            "date": "Sat, 23 May 2026 14:22:07 GMT"
+        },
+        "RetryAttempts": 0
+    }
+}

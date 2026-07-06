@@ -1,0 +1,180 @@
+{
+  "Reservations": [
+    {
+      "ReservationId": "r-0b015264d514eb2dc",
+      "OwnerId": "556405564339",
+      "Groups": [],
+      "Instances": [
+        {
+          "Architecture": "x86_64",
+          "BlockDeviceMappings": [
+            {
+              "DeviceName": "/dev/sda1",
+              "Ebs": {
+                "AttachTime": "2026-05-23 07:30:42+00:00",
+                "DeleteOnTermination": true,
+                "Status": "attached",
+                "VolumeId": "vol-0fdaf6a1ee9715fd1",
+                "EbsCardIndex": 0
+              }
+            }
+          ],
+          "ClientToken": "c664df8a-c6d4-4aed-9813-1d4ba44c49bc",
+          "EbsOptimized": true,
+          "EnaSupport": true,
+          "Hypervisor": "xen",
+          "NetworkInterfaces": [
+            {
+              "Association": {
+                "IpOwnerId": "amazon",
+                "PublicDnsName": "ec2-16-170-208-74.eu-north-1.compute.amazonaws.com",
+                "PublicIp": "16.170.208.74"
+              },
+              "Attachment": {
+                "AttachTime": "2026-05-23 07:30:41+00:00",
+                "AttachmentId": "eni-attach-06033ecdbc5078a45",
+                "DeleteOnTermination": true,
+                "DeviceIndex": 0,
+                "Status": "attached",
+                "NetworkCardIndex": 0
+              },
+              "Description": "",
+              "Groups": [
+                {
+                  "GroupId": "sg-0a3c5395fe235e96e",
+                  "GroupName": "launch-wizard-1"
+                }
+              ],
+              "Ipv6Addresses": [],
+              "MacAddress": "0a:88:7d:d6:92:7f",
+              "NetworkInterfaceId": "eni-06f4d09e526045520",
+              "OwnerId": "556405564339",
+              "PrivateDnsName": "ip-172-31-39-193.eu-north-1.compute.internal",
+              "PrivateIpAddress": "172.31.39.193",
+              "PrivateIpAddresses": [
+                {
+                  "Association": {
+                    "IpOwnerId": "amazon",
+                    "PublicDnsName": "ec2-16-170-208-74.eu-north-1.compute.amazonaws.com",
+                    "PublicIp": "16.170.208.74"
+                  },
+                  "Primary": true,
+                  "PrivateDnsName": "ip-172-31-39-193.eu-north-1.compute.internal",
+                  "PrivateIpAddress": "172.31.39.193"
+                }
+              ],
+              "SourceDestCheck": true,
+              "Status": "in-use",
+              "SubnetId": "subnet-00e8f91a7284e2d8c",
+              "VpcId": "vpc-032d01ff6787e63cc",
+              "InterfaceType": "interface",
+              "Operator": {
+                "Managed": false
+              }
+            }
+          ],
+          "RootDeviceName": "/dev/sda1",
+          "RootDeviceType": "ebs",
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-0a3c5395fe235e96e",
+              "GroupName": "launch-wizard-1"
+            }
+          ],
+          "SourceDestCheck": true,
+          "Tags": [
+            {
+              "Key": "Name",
+              "Value": "cloudsavvy-test-instance"
+            }
+          ],
+          "VirtualizationType": "hvm",
+          "CpuOptions": {
+            "CoreCount": 1,
+            "ThreadsPerCore": 2
+          },
+          "CapacityReservationSpecification": {
+            "CapacityReservationPreference": "open"
+          },
+          "HibernationOptions": {
+            "Configured": false
+          },
+          "MetadataOptions": {
+            "State": "applied",
+            "HttpTokens": "required",
+            "HttpPutResponseHopLimit": 2,
+            "HttpEndpoint": "enabled",
+            "HttpProtocolIpv6": "disabled",
+            "InstanceMetadataTags": "disabled"
+          },
+          "EnclaveOptions": {
+            "Enabled": false
+          },
+          "BootMode": "uefi-preferred",
+          "PlatformDetails": "Linux/UNIX",
+          "UsageOperation": "RunInstances",
+          "UsageOperationUpdateTime": "2026-05-23 07:30:41+00:00",
+          "PrivateDnsNameOptions": {
+            "HostnameType": "ip-name",
+            "EnableResourceNameDnsARecord": true,
+            "EnableResourceNameDnsAAAARecord": false
+          },
+          "MaintenanceOptions": {
+            "AutoRecovery": "default",
+            "RebootMigration": "default"
+          },
+          "CurrentInstanceBootMode": "uefi",
+          "NetworkPerformanceOptions": {
+            "BandwidthWeighting": "default"
+          },
+          "Operator": {
+            "Managed": false,
+            "HiddenByDefault": false
+          },
+          "InstanceId": "i-08e30ae257f932b92",
+          "ImageId": "ami-05d62b9bc5a6ca605",
+          "State": {
+            "Code": 16,
+            "Name": "running"
+          },
+          "PrivateDnsName": "ip-172-31-39-193.eu-north-1.compute.internal",
+          "PublicDnsName": "ec2-16-170-208-74.eu-north-1.compute.amazonaws.com",
+          "StateTransitionReason": "",
+          "KeyName": "cloudsavvy-key",
+          "AmiLaunchIndex": 0,
+          "ProductCodes": [],
+          "InstanceType": "t3.micro",
+          "LaunchTime": "2026-05-23 07:30:41+00:00",
+          "Placement": {
+            "AvailabilityZoneId": "eun1-az2",
+            "GroupName": "",
+            "Tenancy": "default",
+            "AvailabilityZone": "eu-north-1b"
+          },
+          "Monitoring": {
+            "State": "disabled"
+          },
+          "SubnetId": "subnet-00e8f91a7284e2d8c",
+          "VpcId": "vpc-032d01ff6787e63cc",
+          "PrivateIpAddress": "172.31.39.193",
+          "PublicIpAddress": "16.170.208.74"
+        }
+      ]
+    }
+  ],
+  "ResponseMetadata": {
+    "RequestId": "e0f12878-f353-4988-a9ac-2af0aff509d4",
+    "HTTPStatusCode": 200,
+    "HTTPHeaders": {
+      "x-amzn-requestid": "e0f12878-f353-4988-a9ac-2af0aff509d4",
+      "cache-control": "no-cache, no-store",
+      "strict-transport-security": "max-age=31536000; includeSubDomains",
+      "vary": "accept-encoding",
+      "content-type": "text/xml;charset=UTF-8",
+      "content-length": "5493",
+      "date": "Sun, 05 Jul 2026 06:52:09 GMT",
+      "server": "AmazonEC2"
+    },
+    "RetryAttempts": 0
+  }
+}

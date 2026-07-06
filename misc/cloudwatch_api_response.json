@@ -1,0 +1,51 @@
+{
+    "Label": "CPUUtilization",
+    "Datapoints": [
+        {
+            "Timestamp": "2026-05-23 17:52:00+05:30",
+            "Average": 0.1152756631162994,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-05-23 15:52:00+05:30",
+            "Average": 0.11249985916304946,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-05-23 13:52:00+05:30",
+            "Average": 0.11208083465006222,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-05-23 18:52:00+05:30",
+            "Average": 0.14052581625118568,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-05-23 16:52:00+05:30",
+            "Average": 0.11375158060966456,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-05-23 14:52:00+05:30",
+            "Average": 0.11152762245211961,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-05-23 12:52:00+05:30",
+            "Average": 0.15044098366531047,
+            "Unit": "Percent"
+        }
+    ],
+    "ResponseMetadata": {
+        "RequestId": "d6c90624-c5dd-4726-8c6e-499c9404ecc1",
+        "HTTPStatusCode": 200,
+        "HTTPHeaders": {
+            "x-amzn-requestid": "d6c90624-c5dd-4726-8c6e-499c9404ecc1",
+            "content-type": "application/x-amz-json-1.0",
+            "content-length": "558",
+            "date": "Sat, 23 May 2026 14:22:48 GMT"
+        },
+        "RetryAttempts": 0
+    }
+}
