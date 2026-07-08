@@ -2,7 +2,13 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 import json
 from app.database import Database
+import os
 
+CORS_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")
+    if origin.strip()
+]
 # Create FastAPI app
 app = FastAPI(
     title="CloudSavvy API",
@@ -13,7 +19,7 @@ app = FastAPI(
 # Enable CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -111,6 +117,45 @@ async def get_cost_breakdown():
             })
         
         return breakdown
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/dashboard/cost-history")
+async def get_cost_history(limit: int = 30):
+    """Get real cost snapshot history for the dashboard trend chart."""
+    try:
+        query = """
+        SELECT
+            snapshot_time,
+            current_monthly_cost,
+            optimized_monthly_cost,
+            monthly_savings,
+            resource_count,
+            recommendation_count
+        FROM cost_snapshots
+        ORDER BY snapshot_time DESC
+        LIMIT %s
+        """
+
+        db.cursor.execute(query, (limit,))
+        rows = list(reversed(db.cursor.fetchall()))
+
+        history = []
+        for row in rows:
+            history.append(
+                {
+                    "label": row[0].strftime("%b %d %H:%M"),
+                    "snapshot_time": row[0].isoformat(),
+                    "current_monthly_cost": float(row[1] or 0),
+                    "optimized_monthly_cost": float(row[2] or 0),
+                    "monthly_savings": float(row[3] or 0),
+                    "resource_count": row[4],
+                    "recommendation_count": row[5],
+                }
+            )
+
+        return history
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

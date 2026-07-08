@@ -9,12 +9,13 @@ import ResourceHealth from "./components/resourcehealth";
 import ResourceTable from "./components/resourcetable";
 import SyncStatus from "./components/syncstatus";
 
-const API_URL = "http://localhost:8000";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("overview");
   const [dashboard, setDashboard] = useState(null);
   const [breakdown, setBreakdown] = useState([]);
+  const [costHistory, setCostHistory] = useState([]);
   const [recommendations, setRecommendations] = useState([]);
   const [resources, setResources] = useState([]);
   const [stats, setStats] = useState(null);
@@ -27,10 +28,11 @@ export default function App() {
       setLoading(true);
       setError(null);
 
-      const [dashboardRes, breakdownRes, recsRes, resourcesRes, statsRes] =
+      const [dashboardRes, breakdownRes, historyRes, recsRes, resourcesRes, statsRes] =
         await Promise.all([
           fetch(`${API_URL}/api/dashboard`),
           fetch(`${API_URL}/api/dashboard/breakdown`),
+          fetch(`${API_URL}/api/dashboard/cost-history?limit=30`),
           fetch(`${API_URL}/api/dashboard/top-recommendations?limit=50`),
           fetch(`${API_URL}/api/resources?limit=50`),
           fetch(`${API_URL}/api/stats/savings`),
@@ -40,10 +42,11 @@ export default function App() {
         throw new Error("Failed to fetch data from API. Is the backend running?");
       }
 
-      const [dashboardData, breakdownData, recsData, resourcesData, statsData] =
+      const [dashboardData, breakdownData, historyData, recsData, resourcesData, statsData] =
         await Promise.all([
           dashboardRes.json(),
           breakdownRes.json(),
+          historyRes.json(),
           recsRes.json(),
           resourcesRes.json(),
           statsRes.json(),
@@ -51,6 +54,7 @@ export default function App() {
 
       setDashboard(dashboardData);
       setBreakdown(breakdownData);
+      setCostHistory(historyData);
       setRecommendations(recsData);
       setResources(resourcesData);
       setStats(statsData);
@@ -134,7 +138,7 @@ export default function App() {
 
               <div className="grid grid-cols-3 gap-8">
                 <div className="col-span-2">
-                  <CostTrend dashboard={dashboard} />
+                  <CostTrend dashboard={dashboard} costHistory={costHistory} />
                 </div>
                 <CostBreakdown breakdown={breakdown} />
               </div>

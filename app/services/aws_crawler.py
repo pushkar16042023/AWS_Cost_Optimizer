@@ -284,5 +284,39 @@ class AWSCrawler:
         print(f"TOTAL RESOURCES: {total}")
         print("=" * 60 + "\n")
 
+        self._record_cost_snapshot()
+
         self.db.close()
         return results
+
+    def _record_cost_snapshot(self):
+        self.db.cursor.execute(
+            "SELECT COALESCE(SUM(current_monthly_cost), 0), COUNT(*) FROM aws_resources"
+        )
+        current_monthly_cost, resource_count = self.db.cursor.fetchone()
+
+        self.db.cursor.execute(
+            """
+            SELECT COALESCE(SUM(monthly_savings), 0), COUNT(*)
+            FROM cost_recommendations
+            WHERE applied = FALSE
+            """
+        )
+        monthly_savings, recommendation_count = self.db.cursor.fetchone()
+
+        current_monthly_cost = float(current_monthly_cost or 0)
+        monthly_savings = float(monthly_savings or 0)
+        optimized_monthly_cost = max(current_monthly_cost - monthly_savings, 0)
+
+        self.db.insert_cost_snapshot(
+            current_monthly_cost=current_monthly_cost,
+            optimized_monthly_cost=optimized_monthly_cost,
+            monthly_savings=monthly_savings,
+            resource_count=resource_count,
+            recommendation_count=recommendation_count,
+        )
+
+        print(
+            f"Saved cost snapshot: current=${current_monthly_cost:.2f}, "
+            f"optimized=${optimized_monthly_cost:.2f}"
+        )

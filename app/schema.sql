@@ -52,6 +52,17 @@ CREATE TABLE IF NOT EXISTS metrics_history (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Create Cost Snapshots Table
+CREATE TABLE IF NOT EXISTS cost_snapshots (
+    id SERIAL PRIMARY KEY,
+    snapshot_time TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    current_monthly_cost NUMERIC(10, 2) NOT NULL DEFAULT 0,
+    optimized_monthly_cost NUMERIC(10, 2) NOT NULL DEFAULT 0,
+    monthly_savings NUMERIC(10, 2) NOT NULL DEFAULT 0,
+    resource_count INTEGER NOT NULL DEFAULT 0,
+    recommendation_count INTEGER NOT NULL DEFAULT 0
+);
+
 -- Create AWS Accounts Table
 CREATE TABLE IF NOT EXISTS aws_accounts (
     id SERIAL PRIMARY KEY,
@@ -70,3 +81,4 @@ CREATE INDEX IF NOT EXISTS idx_resources_type ON aws_resources(resource_type);
 CREATE INDEX IF NOT EXISTS idx_resources_account ON aws_resources(account_id);
 CREATE INDEX IF NOT EXISTS idx_resources_id ON aws_resources(resource_id);
 CREATE INDEX IF NOT EXISTS idx_metrics_resource ON metrics_history(resource_id);
+CREATE INDEX IF NOT EXISTS idx_cost_snapshots_time ON cost_snapshots(snapshot_time);

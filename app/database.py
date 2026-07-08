@@ -13,12 +13,37 @@ class Database:
 
     def connect(self):
         try:
+            print("DATABASE_URL =", DATABASE_URL)
             self.conn = psycopg2.connect(DATABASE_URL)
             self.cursor = self.conn.cursor()
+            self.ensure_auxiliary_tables()
             print("Connected to PostgreSQL")
         except Exception as e:
             print(f"Connection failed: {e}")
             raise
+
+    def ensure_auxiliary_tables(self):
+        """Create newer tables for existing deployments that missed migrations."""
+        self.cursor.execute(
+            """
+            CREATE TABLE IF NOT EXISTS cost_snapshots (
+                id SERIAL PRIMARY KEY,
+                snapshot_time TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                current_monthly_cost NUMERIC(10, 2) NOT NULL DEFAULT 0,
+                optimized_monthly_cost NUMERIC(10, 2) NOT NULL DEFAULT 0,
+                monthly_savings NUMERIC(10, 2) NOT NULL DEFAULT 0,
+                resource_count INTEGER NOT NULL DEFAULT 0,
+                recommendation_count INTEGER NOT NULL DEFAULT 0
+            )
+            """
+        )
+        self.cursor.execute(
+            """
+            CREATE INDEX IF NOT EXISTS idx_cost_snapshots_time
+            ON cost_snapshots(snapshot_time)
+            """
+        )
+        self.conn.commit()
 
     def close(self):
         if self.cursor:
@@ -29,17 +54,22 @@ class Database:
 
     def execute(self, query, params=None):
         try:
+            print("\n========== EXECUTING SQL ==========")
+            print(query)
+            print("PARAMS:", params)
+
             if params:
                 self.cursor.execute(query, params)
             else:
                 self.cursor.execute(query)
 
             self.conn.commit()
+            print("✅ Committed successfully")
             return self.cursor
 
         except Exception as e:
             self.conn.rollback()
-            print(f"Execution failed: {e}")
+            print("❌ SQL ERROR:", e)
             raise
 
     # ===============================
@@ -226,3 +256,36 @@ class Database:
         WHERE applied = FALSE
         """
         return self.fetch_all(query)
+
+    def insert_cost_snapshot(
+        self,
+        current_monthly_cost,
+        optimized_monthly_cost,
+        monthly_savings,
+        resource_count,
+        recommendation_count,
+    ):
+        query = """
+        INSERT INTO cost_snapshots
+        (
+            snapshot_time,
+            current_monthly_cost,
+            optimized_monthly_cost,
+            monthly_savings,
+            resource_count,
+            recommendation_count
+        )
+        VALUES (%s, %s, %s, %s, %s, %s)
+        """
+
+        self.execute(
+            query,
+            (
+                datetime.utcnow(),
+                current_monthly_cost,
+                optimized_monthly_cost,
+                monthly_savings,
+                resource_count,
+                recommendation_count,
+            ),
+        )

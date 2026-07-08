@@ -1,5 +1,7 @@
 # CloudSavvy — AWS Cost Optimization Platform
 
+> **Deploy to AWS:** see **[DEPLOYMENT_AWS.md](./DEPLOYMENT_AWS.md)** for full step-by-step instructions (RDS + App Runner + S3 + CloudFront).
+
 ## 1. What changed (health-check fixes)
 
 This section documents what was broken, what was fixed, and what is still incomplete.
